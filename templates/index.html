@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VirusTola - Malware & URL Scanner</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-shield-virus"></i> VirusTola
+        </div>
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#">API</a>
+            <a href="#">About</a>
+        </div>
+    </nav>
+
+    <main class="main-container">
+        <h1 class="title">Analyze suspicious files and URLs</h1>
+        <p class="subtitle">Detect malware and other breaches using Machine Learning</p>
+
+        <div class="scanner-box">
+            <div class="tabs">
+                <button class="tab-btn active" data-target="file-tab">
+                    <i class="fa-solid fa-file"></i> FILE
+                </button>
+                <button class="tab-btn" data-target="url-tab">
+                    <i class="fa-solid fa-link"></i> URL
+                </button>
+            </div>
+
+            <!-- FILE UPLOAD SECTION -->
+            <div id="file-tab" class="tab-content active">
+                <div class="upload-area" id="drop-zone">
+                    <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+                    <h3>Choose a file or drop it here</h3>
+                    <p>Max file size: 650MB</p>
+                    <input type="file" id="file-input" hidden>
+                    <button class="action-btn" onclick="document.getElementById('file-input').click()">Choose File</button>
+                </div>
+                <div id="file-selected-area" class="hidden">
+                    <p id="file-name-display"></p>
+                    <button class="action-btn scan-btn" id="scan-file-btn">Scan File</button>
+                </div>
+            </div>
+
+            <!-- URL SCAN SECTION -->
+            <div id="url-tab" class="tab-content">
+                <div class="url-area">
+                    <i class="fa-solid fa-globe url-icon"></i>
+                    <input type="text" id="url-input" placeholder="Search or scan a URL, IP address, domain, or file hash">
+                    <button class="action-btn scan-btn" id="scan-url-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- RESULTS SECTION -->
+        <div id="results-container" class="results-container hidden">
+            <h2>Analysis Report</h2>
+            <div class="score-circle">
+                <span id="score-text">0/0</span>
+            </div>
+            <p id="status-text" class="status-text"></p>
+            <div class="details-box" id="details-box">
+                <!-- Details injected via JS -->
+            </div>
+            <button class="action-btn outline-btn" id="new-scan-btn">New Scan</button>
+        </div>
+
+    </main>
+
+    <!-- Loader -->
+    <div id="loader" class="loader-overlay hidden">
+        <div class="spinner"></div>
+        <p>Analyzing with Machine Learning Models...</p>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
